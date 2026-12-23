@@ -132,7 +132,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 <header class="top">
   <div class="top-in">
     <div class="logo" aria-hidden="true">K</div>
-    <div class="brand"><b>Invitation Studio</b><span>Korean Medical Aesthetic Technology Workshop 2026</span></div>
+    <div class="brand"><b>Invitation Studio</b><span>Korean Medical Aesthetic Technology Workshop 2027</span></div>
     <div class="pill">Ảnh được xử lý trên thiết bị của bạn</div>
   </div>
 </header>
@@ -357,7 +357,7 @@ function validate() {
   return true;
 }
 function render(ev) { const c = document.createElement('canvas'); c.width = W; c.height = H; draw(c.getContext('2d'), ev, form(), state.photo, true); return new Promise(r => c.toBlob(r, 'image/png')); }
-const fname = ev => 'ThuMoi_Workshop2026_' + ev.short + '_' + slug(form().name) + '.png';
+const fname = ev => 'ThuMoi_Workshop2027_' + ev.short + '_' + slug(form().name) + '.png';
 const UA = navigator.userAgent || '';
 const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(UA);
 const inApp = /Zalo|FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\/|MicroMessenger|TikTok/i.test(UA);
@@ -400,7 +400,7 @@ $('dl').onclick = async () => { if (!validate()) return; const ev = evById(state
 $('dlAll').onclick = async () => {
   if (!validate()) return; setMsg('Đang tạo ảnh…'); const evs = state.sel.map(evById);
   if (await useModalFlow()) { const items = []; for (const ev of evs) items.push({ filename: fname(ev), blob: await render(ev) }); await showImages(items); setMsg(''); return; }
-  if (typeof JSZip === 'function') { const z = new JSZip(); for (const ev of evs) z.file(fname(ev), await render(ev)); await save('ThuMoi_Workshop2026_' + slug(form().name) + '.zip', await z.generateAsync({ type: 'blob' })); }
+  if (typeof JSZip === 'function') { const z = new JSZip(); for (const ev of evs) z.file(fname(ev), await render(ev)); await save('ThuMoi_Workshop2027_' + slug(form().name) + '.zip', await z.generateAsync({ type: 'blob' })); }
   else for (const ev of evs) { if (!(await save(fname(ev), await render(ev)))) break; }
 };
 $('copy').onclick = async () => {
